@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.SurfaceTexture
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -24,6 +25,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import androidx.media3.common.C
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import app.entinyflow.videofeed.J
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.DialogObject
@@ -836,6 +838,22 @@ class VideoFeedCell(
                             .start()
                     }
                 }
+            }
+
+            override fun onSurfaceTextureUpdated(surfaceTexture: SurfaceTexture) {
+            }
+
+            override fun onSurfaceDestroyed(surfaceTexture: SurfaceTexture): Boolean {
+                return false
+            }
+
+            override fun onRenderedFirstFrame(eventTime: AnalyticsListener.EventTime) {
+            }
+
+            override fun onSeekStarted(eventTime: AnalyticsListener.EventTime) {
+            }
+
+            override fun onSeekFinished(eventTime: AnalyticsListener.EventTime) {
             }
         })
         }
