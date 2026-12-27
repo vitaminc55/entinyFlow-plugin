@@ -11,3 +11,4 @@ eval_stock.js
 dex/classpath-snapshot.jar
 dex/classpath-*.txt
 dex/classpath-*.bak*
+dex/classpath-snapshot-slim.jar

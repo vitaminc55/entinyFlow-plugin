@@ -57,14 +57,16 @@ pnpm check     # manifest + 类型检查
 
 ### classpath 快照
 
-`feed.dex` 的编译 classpath 是 entinygram 构建产物 + gradle 依赖（约 300MB），无法在 CI 从源码重建。为此把编译所需的 class 合并成 `dex/classpath-snapshot.jar`（约 133MB），作为 `classpath-base` release 的 asset 发布，CI 直接下载。
+`feed.dex` 的编译 classpath 是 entinygram 构建产物 + gradle 依赖（约 300MB），无法在 CI 从源码重建。为此把编译所需的 class 合并成 `dex/classpath-snapshot.jar` 并裁剪掉用不到的包（约 98MB），作为 `classpath-base` release 的 asset 发布，CI 直接下载。该 jar 只是编译期依赖，**不会打包进插件**——用户拿到的 `videofeed.inu.js` 只有 ~245KB。
 
 本地重新生成（需要已构建的 entinygram worktree）：
 
 ```bash
 cd dex
 python gen-classpath.py              # 生成 classpath.txt
-python make-classpath-snapshot.py    # 生成 classpath-snapshot.jar
+python make-classpath-snapshot.py    # 生成 classpath-snapshot.jar（完整版 ~133MB）
+python slim-classpath-snapshot.py    # 裁剪为 ~98MB 的 classpath-snapshot-slim.jar
+cp classpath-snapshot-slim.jar classpath-snapshot.jar
 gh release upload classpath-base classpath-snapshot.jar --clobber
 ```
 
