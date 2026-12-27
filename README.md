@@ -26,7 +26,6 @@ fork 独有的依赖已替换为 dex 内的小型 shim：
 | --- | --- |
 | `InuPrefs` | `FeedPrefs`（相同 SharedPreferences API） |
 | `InuUtils.generateId` | `FeedIds` |
-| `BookmarksHelper` + `inu_bookmarks` 表 | `FeedBookmarks`（插件私有 sqlite 数据库） |
 | `R.string.Inu*` | `S`（en/uk/zh 字符串运行时解析） |
 | `SettingsPageActivity` | `FeedSettingsPage`（精简版 `UniversalFragment` 基类） |
 
@@ -76,3 +75,7 @@ gh release upload classpath-base classpath-snapshot.jar --clobber
 - `feed.dex` 已提交，因此 `inu build`/`push` 无需 Kotlin 工具链即可运行；编辑 `dex/src/**` 后请运行 `pnpm dex`
 - dex 针对 entinyFlow 的构建产物编译——stock inugram 可能缺少 fork 新增的成员，发布到上游前请先测试
 - 插件已针对 stock inugram 做兼容处理：禁用 Kotlin 参数/接收者/调用断言，添加 Java shim 补齐缺失的 stdlib 类，并 vendored PagerSnapHelper.dex
+
+## 许可证
+
+本插件源码（TypeScript shim、Kotlin dex 源码及构建脚本）采用 [GNU GPL v2.0 或更高版本](LICENSE) 开源，与上游 Telegram for Android 保持一致的 copyleft 许可。
