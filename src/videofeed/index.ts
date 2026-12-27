@@ -3,7 +3,7 @@ import feedDex from '../assets/feed.dex'
 export const manifest = {
   id: 'app.entinyflow.videofeed',
   name: 'entinyFlow-plugin',
-  version: '0.1.6',
+  version: '0.1.7',
   description: {
     en: 'TikTok-style vertical video feed plugin for entinyGram/android (stock inugram)',
     uk: 'TikTok-стиль вертикальна стрічка відео для entinyGram/android (stock inugram)',
