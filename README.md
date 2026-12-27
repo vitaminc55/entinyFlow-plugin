@@ -1,6 +1,6 @@
 # entinyFlow-plugin
 
-为 entinygram（stock inugram）打造的 TikTok 风格竖屏视频流插件——无需修改 app 源码，直接安装即可使用。
+为 [entinyGram/android](https://github.com/entinyGram/android)（stock inugram 定制版）打造的 TikTok 风格竖屏视频流插件——无需修改 app 源码，直接安装即可使用。
 
 从你选择的群组和频道本地消息数据库中提取视频，随机打乱后无重复发牌。支持按时长、文件大小、方向和网络筛选；可单独选择视频源；支持相册缩略图条；播放器采用 stock 风格控件。
 
