@@ -2,12 +2,12 @@ import feedDex from '../assets/feed.dex'
 
 export const manifest = {
   id: 'app.entinyflow.videofeed',
-  name: 'Video Feed',
+  name: 'entinyFlow-plugin',
   version: '0.1.6',
   description: {
-    en: 'A TikTok-style vertical video feed built from the videos in your groups and channels',
-    uk: 'Стрічка відео у стилі TikTok з відео ваших груп і каналів',
-    zh: '从群组和频道视频构建的 TikTok 风格竖屏视频流',
+    en: 'TikTok-style vertical video feed plugin for entinyGram/android (stock inugram)',
+    uk: 'TikTok-стиль вертикальна стрічка відео для entinyGram/android (stock inugram)',
+    zh: '为 entinyGram/android（stock inugram 定制版）打造的 TikTok 风格竖屏视频流插件',
   },
   grants: ['account.read', 'unsafe.jvm'],
 } satisfies inu.Manifest

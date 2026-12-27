@@ -44,8 +44,9 @@ pnpm install
 pnpm dex
 
 pnpm build     # 生成 dist/videofeed.inu.js
-pnpm dev-stock # 构建 dex + 热重载到运行中的 entinygram（--app ua.entaytion.entinygram）
-pnpm push-stock # 一次性安装/更新到 entinygram 设备
+pnpm dev       # 构建 dex + 热重载到运行中的 entinygram（--app ua.entaytion.entinygram）
+pnpm push      # 一次性安装/更新到 entinygram 设备
+pnpm dev-entinyflow / push-entinyflow  # 旧 entinyFlow 包名（com.entinyflow.app）别名
 pnpm check     # manifest + 类型检查
 ```
 
@@ -70,7 +71,7 @@ cp classpath-snapshot-slim.jar classpath-snapshot.jar
 gh release upload classpath-base classpath-snapshot.jar --clobber
 ```
 
-目标 app 为 entinygram（`ua.entaytion.entinygram`）；`pnpm dev`/`pnpm push` 别名仍指向 entinyFlow 包名 `com.entinyflow.app`，请使用 `dev-stock`/`push-stock`。
+目标 app 为 entinygram（`ua.entaytion.entinygram`），`pnpm dev`/`pnpm push` 默认指向它；`dev-entinyflow`/`push-entinyflow` 保留指向旧 entinyFlow 包名 `com.entinyflow.app`。
 
 ## 注意事项
 
