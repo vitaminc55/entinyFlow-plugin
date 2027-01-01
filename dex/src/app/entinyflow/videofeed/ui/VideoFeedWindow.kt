@@ -10,6 +10,7 @@ import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Bundle
 import android.os.SystemClock
+import android.util.Log
 import android.view.Choreographer
 import android.view.Gravity
 import android.view.KeyEvent
@@ -143,7 +144,9 @@ class VideoFeedWindow(
                     -1 -> close(true)
                     MENU_FILTER -> detachFor { base ->
                         val settings = VideoFeedSettingsActivity()
-                        if (base.presentFragment(settings, false, true)) settings else null
+                        val ok = base.presentFragment(settings, false, true)
+                        vfLog("presentFragment(settings)=$ok base=${base.javaClass.simpleName}")
+                        if (ok) settings else null
                     }
                     MENU_REFRESH -> engine?.start()
                 }
@@ -212,8 +215,15 @@ class VideoFeedWindow(
         engine?.start()
     }
 
+    private fun vfLog(msg: String) {
+        Log.i("VideoFeed", "win@${System.identityHashCode(this)} $msg")
+    }
+
     private fun setOverlayInteractive(interactive: Boolean) {
-        if (!windowAdded) return
+        if (!windowAdded) {
+            vfLog("setOverlayInteractive($interactive) skipped: !windowAdded")
+            return
+        }
         val passFlags = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
         val newFlags = if (interactive) {
@@ -224,12 +234,24 @@ class VideoFeedWindow(
         if (newFlags != windowLayoutParams.flags) {
             windowLayoutParams.flags = newFlags
             val wm = activity.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-            runCatching { wm.updateViewLayout(this, windowLayoutParams) }
+            try {
+                wm.updateViewLayout(this, windowLayoutParams)
+                vfLog("setOverlayInteractive($interactive) ok flags=${Integer.toHexString(newFlags)}")
+            } catch (e: Exception) {
+                vfLog("setOverlayInteractive($interactive) FAILED: $e")
+                org.telegram.messenger.FileLog.e(e)
+            }
+        } else {
+            vfLog("setOverlayInteractive($interactive) noop flags=${Integer.toHexString(newFlags)}")
         }
     }
 
     private val pendingDetachRunnable = Runnable {
-        if (!detachedForFragment || destroyed) return@Runnable
+        if (!detachedForFragment || destroyed) {
+            vfLog("pendingDetachRunnable skipped detached=$detachedForFragment destroyed=$destroyed")
+            return@Runnable
+        }
+        vfLog("pendingDetachRunnable run -> hide")
         isVisible = false
         setOverlayInteractive(false)
         animate().cancel()
@@ -241,7 +263,10 @@ class VideoFeedWindow(
             .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
             .withEndAction {
                 if (detachedForFragment && !isVisible && !destroyed) {
+                    vfLog("pendingDetach endAction -> INVISIBLE")
                     visibility = View.INVISIBLE
+                } else {
+                    vfLog("pendingDetach endAction skipped detached=$detachedForFragment isVisible=$isVisible destroyed=$destroyed")
                 }
             }
             .start()
@@ -250,6 +275,7 @@ class VideoFeedWindow(
     // Keep the window attached to WindowManager (hidden + non-interactive) so returning from
     // Settings/Chat does not incur a 1-3 frame Surface recreation delay that flashes the home screen.
     fun detach() {
+        vfLog("detach() isVisible=$isVisible destroyed=$destroyed")
         if (!isVisible || destroyed) return
         isVisible = false
         detachedForFragment = true
@@ -263,6 +289,7 @@ class VideoFeedWindow(
     }
 
     fun attach() {
+        vfLog("attach() entry destroyed=$destroyed detached=$detachedForFragment isVisible=$isVisible windowAdded=$windowAdded")
         AndroidUtilities.cancelRunOnUIThread(pendingDetachRunnable)
         if (destroyed) return
         val wasDetached = detachedForFragment || !isVisible
@@ -351,6 +378,7 @@ class VideoFeedWindow(
             )
         val gone = presented == null || !stack.contains(presented)
         if (closing || (gone && stack.size <= baseDepth)) {
+            vfLog("checkReattach -> attach closing=$closing gone=$gone stackSize=${stack.size} baseDepth=$baseDepth presented=${presented?.javaClass?.simpleName} top=${top?.javaClass?.simpleName}")
             attach()
         }
     }
@@ -399,9 +427,11 @@ class VideoFeedWindow(
             }
             baseDepth = activity.actionBarLayout?.fragmentStack?.size ?: 0
             val created = create(base) ?: run {
+                vfLog("detachFor create returned null")
                 resumePlayback()
                 return@awaitNavIdleThen
             }
+            vfLog("detachFor presented=${created.javaClass.simpleName} baseDepth=$baseDepth stackSize=${activity.actionBarLayout?.fragmentStack?.size}")
             presentedFragment = created
             detachedForFragment = true
             // Wait briefly for the presented fragment (opened without slide animation) to render its

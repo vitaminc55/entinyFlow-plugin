@@ -19,11 +19,18 @@ class VideoFeedSettingsActivity : FeedSettingsPage() {
     override fun getTitle(): CharSequence = S.VideoFeed
 
     override fun onResume() {
+        android.util.Log.i("VideoFeed", "settings onResume")
         super.onResume()
         listView?.adapter?.update(true)
     }
 
+    override fun onPause() {
+        android.util.Log.i("VideoFeed", "settings onPause")
+        super.onPause()
+    }
+
     override fun finishFragment(animated: Boolean): Boolean {
+        android.util.Log.i("VideoFeed", "settings finishFragment animated=$animated")
         val win = app.entinyflow.videofeed.ui.VideoFeedWindow.active
         if (win != null && !win.isClosed) {
             win.attach()

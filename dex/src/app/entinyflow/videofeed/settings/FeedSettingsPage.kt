@@ -39,8 +39,14 @@ abstract class FeedSettingsPage : UniversalFragment() {
             listView.clipToPadding = false
             listView.setOnItemClickListener { view, position, x, y ->
                 val item = listView.adapter.getItem(position) ?: return@setOnItemClickListener
-                onClick(item, view, position, x, y)
-                listView.adapter.update(true)
+                android.util.Log.i("VideoFeed", "settings click ${javaClass.simpleName} pos=$position id=${item.id}")
+                try {
+                    onClick(item, view, position, x, y)
+                    listView.adapter.update(true)
+                } catch (e: Throwable) {
+                    android.util.Log.e("VideoFeed", "settings onClick failed", e)
+                    org.telegram.messenger.FileLog.e(e)
+                }
             }
         }
     }
