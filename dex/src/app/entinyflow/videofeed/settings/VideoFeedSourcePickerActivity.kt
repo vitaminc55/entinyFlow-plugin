@@ -74,12 +74,14 @@ class VideoFeedSourcePickerActivity : FeedSettingsPage() {
         chats.clear()
         allIds.clear()
         val messagesController = MessagesController.getInstance(currentAccount)
-        for (dialog in messagesController.getAllDialogs()) {
-            if (!DialogObject.isChatDialog(dialog.id) || dialog.top_message == 0) continue
-            val chat = messagesController.getChat(-dialog.id) ?: continue
+        for (dialog in messagesController.getAllDialogs() as List<*>) {
+            val d = dialog ?: continue
+            val dialogId = app.entinyflow.videofeed.helpers.FeedDialogs.id(d)
+            if (!DialogObject.isChatDialog(dialogId) || app.entinyflow.videofeed.helpers.FeedDialogs.topMessage(d) == 0) continue
+            val chat = messagesController.getChat(-dialogId) ?: continue
             if (chat is TLRPC.TL_chatForbidden || chat is TLRPC.TL_channelForbidden) continue
             chats.add(chat)
-            allIds.add(dialog.id)
+            allIds.add(dialogId)
         }
         chats.sortBy { it.title?.let { t -> J.lower(t, Locale.ROOT) } ?: "" }
         listView?.adapter?.update(true)

@@ -97,11 +97,12 @@ class VideoFeedEngine private constructor(val currentAccount: Int) : Notificatio
         pagesInFlight = 0
 
         val snap = config.snapshot()
-        for (dialog in messagesController.getAllDialogs()) {
-            val id = dialog.id
-            if (dialog.top_message == 0 || DialogObject.isEncryptedDialog(id)) continue
+        for (dialog in messagesController.getAllDialogs() as List<*>) {
+            val d = dialog ?: continue
+            val id = FeedDialogs.id(d)
+            if (FeedDialogs.topMessage(d) == 0 || DialogObject.isEncryptedDialog(id)) continue
             if (!dialogAllowed(id, snap)) continue
-            val topId = dialog.top_message
+            val topId = FeedDialogs.topMessage(d)
             dialogTopIds[id] = topId
             // start from a random point in the dialog's history instead of always newest messages
             dialogCursors[id] = if (topId > PAGE_SIZE * 2) rng.nextInt(topId) + 1 else Int.MAX_VALUE

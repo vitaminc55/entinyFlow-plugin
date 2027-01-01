@@ -13,7 +13,10 @@ STDLIB="$M2\org.jetbrains.kotlin\kotlin-stdlib\2.2.10\30de6faa127a4a012db8e71bf1
 REFLECT=$(find "$M2/org.jetbrains.kotlin/kotlin-reflect/2.2.10" -name '*.jar' | grep -v sources | head -1 | tr '/' '\\')
 SCRIPT_RT=$(find "$M2/org.jetbrains.kotlin/kotlin-script-runtime/2.2.10" -name '*.jar' | grep -v sources | head -1 | tr '/' '\\')
 DAEMON=$(find "$M2/org.jetbrains.kotlin/kotlin-daemon-embeddable/2.2.10" -name '*.jar' | grep -v sources | head -1 | tr '/' '\\')
-COROUTINES=$(find "$M2/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm" -name 'kotlinx-coroutines-core-jvm-1.11.0.jar' | head -1 | tr '/' '\\')
+COROUTINES=$(find "$M2/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm" -name 'kotlinx-coroutines-core-jvm-*.jar' | grep -v sources | sort -V | tail -1 | tr '/' '\\')
+if [ -z "$COROUTINES" ]; then
+  COROUTINES=$(find 'C:\Users\Hpc\.gradle\caches' -path '*transforms*' -name 'kotlinx-coroutines-core-jvm-*.jar' | sort -V | tail -1 | tr '/' '\\')
+fi
 ANNOTATIONS=$(find "$M2/org.jetbrains/annotations" -name 'annotations-23.0.0.jar' | head -1 | tr '/' '\\')
 COMPILER_CP="$KOTLINC_JAR;$STDLIB;$REFLECT;$SCRIPT_RT;$DAEMON;$COROUTINES;$ANNOTATIONS"
 
